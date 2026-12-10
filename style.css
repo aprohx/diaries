@@ -1,0 +1,270 @@
+@charset "UTF-8";
+
+/* ============================================================
+   SHARED
+   ============================================================ */
+
+:root {
+  --paper: #f3f3f1;
+  --ink: #5c5c5a;         /* grey, never black */
+  --dark: #2e2e2d;        /* only for hover / the active thread */
+  --mute: #a6a6a2;
+  --thread: #c9ccce;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.mute { color: var(--mute); }
+
+button {
+  all: unset;
+  cursor: pointer;
+}
+
+a:hover, button:hover { color: var(--dark); }
+
+
+/* ============================================================
+   HOMEPAGE — the map
+   ============================================================ */
+
+body.map-page { overflow: hidden; }
+
+/* the four corners stay put while the map moves underneath */
+.corner {
+  position: fixed;
+  z-index: 20;
+  pointer-events: auto;
+}
+.corner.tl { top: 22px; left: 24px; }
+.corner.tr { top: 22px; right: 24px; display: flex; gap: 18px; }
+.corner.bl { bottom: 22px; left: 24px; max-width: 230px; }
+.corner.br { bottom: 22px; right: 24px; text-align: right; }
+
+.name { font-family: var(--serif); font-size: 16px; letter-spacing: 0; }
+
+.corner.bl p { margin: 0 0 10px; }
+
+/* scrollable, draggable window onto the map */
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.viewport::-webkit-scrollbar { display: none; }
+.viewport.dragging { cursor: grabbing; }
+
+.map {
+  position: relative;
+  width: 2000px;
+  height: 1400px;
+}
+
+/* the hairlines between entries */
+.threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.threads path {
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 0.6;
+  transition: opacity .4s, stroke .4s;
+}
+
+/* each photo on the map */
+.node {
+  position: absolute;
+  display: block;
+  transition: opacity .45s ease;
+}
+.node img {
+  width: 100%;
+  filter: grayscale(.55) contrast(.92) brightness(1.03);
+  transition: filter .45s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.node .meta {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 7px;
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.node:hover { color: inherit; }
+
+/* hovering one photo quiets everything else */
+.map.focus .node { opacity: .14; }
+.map.focus .node.on { opacity: 1; }
+.map.focus .threads path { opacity: .2; }
+.map.focus .threads path.on { opacity: 1; stroke: var(--ink); }
+.node.on .meta span:first-child { color: var(--dark); }
+.node.on img { filter: none; }
+.node.on .meta { opacity: 1; }
+
+/* list view — the same entries as plain text */
+.list {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--paper);
+  padding: 120px 24px 80px;
+  overflow: auto;
+  display: none;
+}
+body.show-list .list { display: block; }
+body.show-list .viewport { visibility: hidden; }
+
+.list a {
+  display: grid;
+  grid-template-columns: 70px 110px 1fr;
+  padding: 7px 0;
+  border-top: 1px solid #e4e4e1;
+}
+.list a:last-child { border-bottom: 1px solid #e4e4e1; }
+.list .t { font-family: var(--serif); font-size: 15px; }
+
+
+/* ============================================================
+   ENTRY PAGE — the zine spread
+   ============================================================ */
+
+/* top strip */
+.bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 24px;
+  background: linear-gradient(var(--paper) 60%, transparent);
+}
+.bar > :last-child { text-align: right; }
+
+.spread {
+  padding: 150px 24px 120px;
+  counter-reset: fig;
+}
+
+/* each .row is a 12-column grid.
+   put  style="--c: 2 / 6"  on anything inside a row
+   to say which columns it spans (here: column 2 up to 6). */
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  margin-bottom: 120px;
+}
+.row > * { grid-column: var(--c, 1 / -1); }
+.row.bottom { align-items: end; }
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: normal;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.text {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.text p { margin: 0 0 1em; text-indent: 2em; }
+.text p:first-child { text-indent: 0; }
+
+/* a line pulled out large */
+.pull {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.15;
+}
+
+/* photos — captions number themselves: fig. 01, fig. 02 ... */
+figure { margin: 0; }
+figure img { width: 100%; }
+figcaption {
+  margin-top: 8px;
+  color: var(--mute);
+}
+figcaption::before {
+  counter-increment: fig;
+  content: "fig." counter(fig, decimal-leading-zero) "   ";
+  white-space: pre;
+  color: var(--ink);
+}
+
+/* little facts about the day */
+.notes {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  row-gap: 3px;
+  margin: 0;
+}
+.notes dt { color: var(--mute); }
+.notes dd { margin: 0; }
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px 28px;
+}
+
+
+/* ============================================================
+   PHONES
+   ============================================================ */
+
+@media (hover: none) {
+  .node .meta { opacity: 1; }
+  .node img { filter: none; }
+}
+
+@media (max-width: 700px) {
+  .corner.bl { max-width: 180px; }
+  .corner.br { display: none; }
+
+  .bar { grid-template-columns: 1fr auto auto; column-gap: 18px; }
+  .bar > :nth-child(3) { display: none; }
+
+  .spread { padding: 110px 18px 80px; }
+  .row { display: block; margin-bottom: 64px; }
+  .row > * { margin-bottom: 28px; }
+  .list a { grid-template-columns: 50px 1fr; }
+  .list a .d { display: none; }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>thanksgiving alone — journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- top strip: number, date and day fill in automatically from entries.js -->
+  <header class="bar">
+    <a class="name" href="../index.html">journal</a>
+    <span id="no"></span>
+    <span><span id="date"></span>&nbsp;&nbsp;<span class="mute" id="day"></span></span>
+    <span><a id="prev">←</a>&nbsp;&nbsp;&nbsp;&nbsp;<a id="next">→</a></span>
+  </header>
+
+  <!--
+    HOW THE LAYOUT WORKS
+    Each <section class="row"> is a strip 12 columns wide.
+    style="--c: 2 / 6" means "start at column 2, stop before column 6".
+    Move things around by changing those two numbers.
+    Delete any row you don't need; copy any row you want more of.
+  -->
+
+  <main class="spread">
+
+    <section class="row">
+      <h1 class="title" style="--c: 2 / 9">thanksgiving alone</h1>
+    </section>
+
+    <section class="row">
+      <div class="text" style="--c: 2 / 5">
+        <p>Woke up later than I meant to. The radiator was doing the thing again, ticking like it had somewhere to be. I didn't.</p>
+        <p>Spent most of the afternoon at the window seat in the library, not really reading. The light went flat around three and stayed that way.</p>
+        <p>Replace all of this with your own writing. Each paragraph goes inside its own &lt;p&gt; tags.</p>
+      </div>
+      <figure style="--c: 6 / 12">
+        <img src="images/2026-11-27.jpg" alt="">
+        <figcaption>window, 3:12 pm</figcaption>
+      </figure>
+    </section>
+
+    <section class="row bottom">
+      <figure style="--c: 1 / 4">
+        <img src="images/2026-11-27-b.jpg" alt="">
+        <figcaption>receipt, kept for no reason</figcaption>
+      </figure>
+      <p class="pull" style="--c: 6 / 11">Nothing happened, and I'd like to remember it anyway.</p>
+    </section>
+
+    <section class="row">
+      <dl class="notes" style="--c: 2 / 5">
+        <dt>where</dt>      <dd>madison</dd>
+        <dt>weather</dt>    <dd>−4°, overcast</dd>
+        <dt>listening</dt>  <dd>—</dd>
+        <dt>reading</dt>    <dd>—</dd>
+      </dl>
+      <div class="text" style="--c: 7 / 10">
+        <p>A second, shorter block of writing can sit further along the page. It keeps the spread from feeling like a blog post.</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <figure style="--c: 8 / 13">
+        <img src="images/2026-11-27-c.jpg" alt="">
+        <figcaption>walking home</figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer class="pager">
+    <a href="../index.html">index</a>
+    <span class="mute">end</span>
+  </footer>
+
+  <script src="../entries.js"></script>
+  <script src="../entry.js"></script>
+</body>
+</html>
