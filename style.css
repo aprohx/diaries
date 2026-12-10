@@ -204,8 +204,8 @@ body.show-list .viewport { visibility: hidden; }
   font-size: 16px;
   line-height: 1.45;
 }
-.text p { margin: 0 0 1em; text-indent: 2em; }
-.text p:first-child { text-indent: 0; }
+.text p { margin: 0 0 1em; }
+.text p { margin: 0 0 1em; }
 
 /* a line pulled out large */
 .pull {
